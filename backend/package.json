@@ -1,0 +1,11 @@
+{
+  "name": "rewear-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local REST API backend for the ReWear Android app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}

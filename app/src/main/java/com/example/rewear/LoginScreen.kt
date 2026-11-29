@@ -1,4 +1,3 @@
-
 package com.example.rewear
 
 import androidx.compose.foundation.Image
@@ -18,35 +17,33 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-private val PageCream = Color(0xFFF4EDE5)
-private val LoginBrown = Color(0xFF985713)
-private val LoginText = Color(0xFF29251F)
-private val FieldBorder = Color(0xFFD9CBB9)
+import com.example.rewear.ui.theme.Cream
+import com.example.rewear.ui.theme.Dark
+import com.example.rewear.ui.theme.FieldBorder
+import com.example.rewear.ui.theme.Forest
+import com.example.rewear.ui.theme.ReWearTheme
 
 @Composable
 fun LoginScreen(
-    onLogin: (String, String) -> Unit,
-    onGoogleSignIn: () -> Unit,
+    onLogin: (String, String, Boolean) -> Unit,
+    onDemoMode: () -> Unit,
     onForgotPassword: (String) -> Unit,
     onSignUp: () -> Unit,
+    isLoading: Boolean = false,
     message: String? = null
 ) {
-
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var rememberMe by remember { mutableStateOf(false) }
+    var rememberMe by remember { mutableStateOf(true) }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(PageCream)
+            .background(Cream)
     ) {
-
-        // TOP FASHION IMAGE
-
         Image(
             painter = painterResource(R.drawable.black_dress),
             contentDescription = "Fashion background",
@@ -57,8 +54,6 @@ fun LoginScreen(
             contentScale = ContentScale.Crop
         )
 
-        // SUBTLE IMAGE OVERLAY
-
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -66,8 +61,6 @@ fun LoginScreen(
                 .background(Color.Black.copy(alpha = 0.25f))
                 .align(Alignment.TopCenter)
         )
-
-        // BOTTOM FASHION IMAGE
 
         Image(
             painter = painterResource(R.drawable.denim_jacket),
@@ -79,29 +72,22 @@ fun LoginScreen(
             contentScale = ContentScale.Crop
         )
 
-        // LOGIN CARD AND HEADER
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-
-            // HEADER CONTENT
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(215.dp)
             ) {
-
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 45.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-
                     Text(
                         "ReWear.",
                         fontSize = 29.sp,
@@ -127,54 +113,37 @@ fun LoginScreen(
                 }
             }
 
-            // WHITE LOGIN CARD
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .offset(y = (-2).dp)
-                    .clip(
-                        RoundedCornerShape(
-                            topStart = 30.dp,
-                            topEnd = 30.dp
-                        )
-                    )
+                    .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp))
                     .background(Color.White)
-                    .padding(
-                        horizontal = 24.dp,
-                        vertical = 32.dp
-                    )
+                    .padding(horizontal = 24.dp, vertical = 32.dp)
             ) {
-
                 Text(
                     "Login",
                     fontSize = 25.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = LoginText
+                    color = Forest
                 )
 
-                // FIREBASE MESSAGE
-
                 if (message != null) {
-
                     Spacer(Modifier.height(10.dp))
-
                     Text(
                         text = message,
                         fontSize = 12.sp,
-                        color = LoginBrown
+                        color = Forest
                     )
                 }
 
-                Spacer(Modifier.height(27.dp))
-
-                // EMAIL
+                Spacer(Modifier.height(22.dp))
 
                 Text(
                     "Email Address",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = LoginText
+                    color = Dark
                 )
 
                 Spacer(Modifier.height(8.dp))
@@ -183,29 +152,22 @@ fun LoginScreen(
                     value = email,
                     onValueChange = { email = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = {
-                        Text(
-                            "Enter your email here",
-                            fontSize = 12.sp
-                        )
-                    },
+                    placeholder = { Text("Enter your email here (e.g. demo@rewear.app)", fontSize = 12.sp) },
                     singleLine = true,
                     shape = RoundedCornerShape(7.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = FieldBorder,
-                        focusedBorderColor = LoginBrown
+                        focusedBorderColor = Forest
                     )
                 )
 
                 Spacer(Modifier.height(18.dp))
 
-                // PASSWORD
-
                 Text(
                     "Password",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = LoginText
+                    color = Dark
                 )
 
                 Spacer(Modifier.height(8.dp))
@@ -214,61 +176,40 @@ fun LoginScreen(
                     value = password,
                     onValueChange = { password = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = {
-                        Text(
-                            "Enter your password",
-                            fontSize = 12.sp
-                        )
-                    },
+                    placeholder = { Text("Enter your password", fontSize = 12.sp) },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     shape = RoundedCornerShape(7.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = FieldBorder,
-                        focusedBorderColor = LoginBrown
+                        focusedBorderColor = Forest
                     )
                 )
 
                 Spacer(Modifier.height(10.dp))
-
-                // REMEMBER ME AND FORGOT PASSWORD
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(
                             checked = rememberMe,
-                            onCheckedChange = {
-                                rememberMe = it
-                            },
+                            onCheckedChange = { rememberMe = it },
                             modifier = Modifier.size(25.dp),
-                            colors = CheckboxDefaults.colors(
-                                checkedColor = LoginBrown
-                            )
+                            colors = CheckboxDefaults.colors(checkedColor = Forest)
                         )
-
                         Spacer(Modifier.width(4.dp))
-
-                        Text(
-                            "Remember me",
-                            fontSize = 10.sp,
-                            color = LoginText
-                        )
+                        Text("Remember me", fontSize = 10.sp, color = Dark)
                     }
 
                     Text(
                         "Forgot Password?",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = LoginText,
-                        modifier = Modifier.clickable {
+                        color = Dark,
+                        modifier = Modifier.clickable(enabled = !isLoading) {
                             onForgotPassword(email.trim())
                         }
                     )
@@ -276,81 +217,58 @@ fun LoginScreen(
 
                 Spacer(Modifier.height(20.dp))
 
-                // LOGIN BUTTON
-
                 Button(
-                    onClick = {
-                        onLogin(email.trim(), password)
-                    },
+                    onClick = { onLogin(email.trim(), password, rememberMe) },
+                    enabled = !isLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = LoginBrown
-                    ),
+                    colors = ButtonDefaults.buttonColors(containerColor = Forest),
                     shape = RoundedCornerShape(6.dp)
                 ) {
-
-                    Text(
-                        "Login",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = Color.White,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text("Login", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
 
-                Spacer(Modifier.height(15.dp))
-
-                // GOOGLE SIGN IN BUTTON
+                Spacer(Modifier.height(12.dp))
 
                 OutlinedButton(
-                    onClick = onGoogleSignIn,
+                    onClick = onDemoMode,
+                    enabled = !isLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(45.dp),
                     shape = RoundedCornerShape(6.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = LoginText
-                    )
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Forest)
                 ) {
-
                     Text(
-                        "G",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4285F4)
-                    )
-
-                    Spacer(Modifier.width(10.dp))
-
-                    Text(
-                        "Sign in with Google",
-                        fontSize = 11.sp
+                        "Explore in Demo Mode (No Server Needed)",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
                     )
                 }
 
                 Spacer(Modifier.height(15.dp))
-
-                // SIGN UP
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
-                    Text(
-                        "Don't have an account?",
-                        fontSize = 11.sp,
-                        color = LoginText
-                    )
-
-                    TextButton(onClick = onSignUp) {
-
+                    Text("Don't have an account?", fontSize = 11.sp, color = Dark)
+                    TextButton(onClick = onSignUp, enabled = !isLoading) {
                         Text(
                             "Sign up",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = LoginBrown
+                            color = Forest
                         )
                     }
                 }
@@ -358,5 +276,18 @@ fun LoginScreen(
 
             Spacer(Modifier.height(135.dp))
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LoginScreenPreview() {
+    ReWearTheme {
+        LoginScreen(
+            onLogin = { _, _, _ -> },
+            onDemoMode = {},
+            onForgotPassword = {},
+            onSignUp = {}
+        )
     }
 }

@@ -18,3 +18,5 @@ local.properties
 /.idea/
 **/build/
 google-services.json
+backend/db.json
+backend/uploads/

@@ -1,12 +1,11 @@
-
 package com.example.rewear
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,17 +14,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-private val Forest = Color(0xFF173F35)
-private val Cream = Color(0xFFF5F0E6)
-private val Muted = Color(0xFF777777)
+import com.example.rewear.ui.theme.Cream
+import com.example.rewear.ui.theme.DangerRed
+import com.example.rewear.ui.theme.Forest
+import com.example.rewear.ui.theme.Muted
+import com.example.rewear.ui.theme.ReWearTheme
 
 @Composable
 fun SignUpScreen(
     onCreateAccount: (String, String, String) -> Unit,
     onBackToLogin: () -> Unit,
+    isLoading: Boolean = false,
     message: String? = null
 ) {
     var fullName by remember { mutableStateOf("") }
@@ -98,9 +100,7 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
             singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Email
-            )
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
         )
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -116,9 +116,7 @@ fun SignUpScreen(
             shape = RoundedCornerShape(14.dp),
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password
-            )
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -134,9 +132,7 @@ fun SignUpScreen(
             shape = RoundedCornerShape(14.dp),
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password
-            )
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -146,7 +142,7 @@ fun SignUpScreen(
         if (displayMessage != null) {
             Text(
                 text = displayMessage,
-                color = Color(0xFFB3261E),
+                color = DangerRed,
                 fontSize = 13.sp,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -165,8 +161,7 @@ fun SignUpScreen(
                     email.isBlank() ->
                         validationMessage = "Please enter your email."
 
-                    !android.util.Patterns.EMAIL_ADDRESS
-                        .matcher(email.trim()).matches() ->
+                    !android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() ->
                         validationMessage = "Please enter a valid email address."
 
                     password.length < 6 ->
@@ -177,49 +172,47 @@ fun SignUpScreen(
 
                     else -> {
                         validationMessage = null
-                        onCreateAccount(
-                            fullName.trim(),
-                            email.trim(),
-                            password
-                        )
+                        onCreateAccount(fullName.trim(), email.trim(), password)
                     }
                 }
             },
+            enabled = !isLoading,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp),
             shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Forest
-            )
+            colors = ButtonDefaults.buttonColors(containerColor = Forest)
         ) {
-            Text(
-                text = "Create Account",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold
-            )
+            if (isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    color = Color.White,
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Text(
+                    text = "Create Account",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Already have an account?",
-                color = Muted,
-                fontSize = 14.sp
-            )
-
-            TextButton(onClick = onBackToLogin) {
-                Text(
-                    text = "Login",
-                    color = Forest,
-                    fontWeight = FontWeight.Bold
-                )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = "Already have an account?", color = Muted, fontSize = 14.sp)
+            TextButton(onClick = onBackToLogin, enabled = !isLoading) {
+                Text(text = "Login", color = Forest, fontWeight = FontWeight.Bold)
             }
         }
     }
 }
 
-
+@Preview(showBackground = true)
+@Composable
+private fun SignUpScreenPreview() {
+    ReWearTheme {
+        SignUpScreen(onCreateAccount = { _, _, _ -> }, onBackToLogin = {})
+    }
+}

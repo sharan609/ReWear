@@ -17,8 +17,8 @@ import kotlin.coroutines.suspendCoroutine
 
 class FirebaseAuthManager(private val context: Context) {
 
-    private val auth = FirebaseAuth.getInstance()
-    private val db = FirebaseFirestore.getInstance()
+    private val auth by lazy { FirebaseAuth.getInstance() }
+    private val db by lazy { FirebaseFirestore.getInstance() }
 
     // Email and password login
     fun login(
@@ -105,9 +105,20 @@ class FirebaseAuthManager(private val context: Context) {
 
             val credentialManager = CredentialManager.create(context)
 
+            val clientIdRes = context.resources.getIdentifier(
+                "default_web_client_id",
+                "string",
+                context.packageName
+            )
+            if (clientIdRes == 0) {
+                return Result.failure(
+                    IllegalStateException("Google Sign-In requires google-services.json.")
+                )
+            }
+
             val googleOption = GetGoogleIdOption.Builder()
                 .setServerClientId(
-                    context.getString(R.string.default_web_client_id)
+                    context.getString(clientIdRes)
                 )
                 .setFilterByAuthorizedAccounts(false)
                 .setAutoSelectEnabled(false)

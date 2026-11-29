@@ -2,10 +2,15 @@ package com.example.rewear.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Forest = Color(0xFF173F35)
+val Cream = Color(0xFFF5F0E6)
+val Sage = Color(0xFFD8E7D8)
+val Orange = Color(0xFFE98B55)
+val Dark = Color(0xFF252525)
+val Muted = Color(0xFF777777)
+val DangerRed = Color(0xFFB3261E)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val PageCream = Color(0xFFF4EDE5)
+val LoginBrown = Color(0xFF985713)
+val LoginText = Color(0xFF29251F)
+val FieldBorder = Color(0xFFD9CBB9)
